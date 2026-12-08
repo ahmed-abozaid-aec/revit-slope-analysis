@@ -9,6 +9,7 @@
 !**/evidence/screenshots/*.jpg
 !**/evidence/screenshots/*.jpeg
 !**/evidence/screenshots/*.webp
+!**/evidence/screenshots/*.gif
 !**/evidence/demo/*.mp4
 !**/evidence/demo/*.webm
 !**/evidence/demo/*.mov
