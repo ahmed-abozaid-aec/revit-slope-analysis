@@ -13,7 +13,7 @@ Checks the slope of selected floors against a range in percent and paints each t
 
 **[▶ Watch the 1-minute walkthrough on YouTube](https://youtu.be/YrdQH2IyB_4)**: the ribbon button, a guard, picking the floors, 7 runs from all red to all green, Reset and the built-in guards.
 
-**[Read the full case study](https://ahmed20abozaid24-sudo.github.io/slope-analysis/)** on the portfolio website.
+**[Read the full case study](https://ahmed-abozaid-aec.github.io/slope-analysis/)** on the portfolio website.
 
 *Short version: [23-second demo clip](evidence/demo/slope-demo.mp4).*
 
@@ -119,4 +119,4 @@ Safety rules in the code:
 
 ---
 
-[Ahmed Abozaid](https://github.com/ahmed20abozaid24-sudo) · BIM Developer · [Portfolio](https://ahmed20abozaid24-sudo.github.io/) · Project documentation only. Source code is not included.
+[Ahmed Abozaid](https://github.com/ahmed-abozaid-aec) · BIM Developer · [Portfolio](https://ahmed-abozaid-aec.github.io/) · Project documentation only. Source code is not included.
