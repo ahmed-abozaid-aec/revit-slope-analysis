@@ -2,7 +2,7 @@
 
 ![C#](https://img.shields.io/badge/C%23-239120?style=flat-square)
 ![Revit API](https://img.shields.io/badge/Revit%20API-2024-186BFF?style=flat-square)
-![WPF](https://img.shields.io/badge/UI-WPF-5C2D91?style=flat-square)
+![Extensible Storage](https://img.shields.io/badge/Data-Extensible%20Storage-5C2D91?style=flat-square)
 ![Extensible Storage](https://img.shields.io/badge/Extensible%20Storage-restore%20records-E07B00?style=flat-square)
 
 Checks the slope of selected floors against a range in percent and paints each top face green (inside the range) or red (outside it). Reset puts the faces back the way they were.
