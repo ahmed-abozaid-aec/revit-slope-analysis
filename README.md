@@ -1,13 +1,12 @@
 # Slope Analysis
 
 ![C#](https://img.shields.io/badge/C%23-239120?style=flat-square)
-![Revit API](https://img.shields.io/badge/Revit%20API-2024-186BFF?style=flat-square)
+![Revit API 2018–2027](https://img.shields.io/badge/Revit%20API-2018%E2%80%932027-186BFF?style=flat-square)
 ![Extensible Storage](https://img.shields.io/badge/Data-Extensible%20Storage-5C2D91?style=flat-square)
-![Extensible Storage](https://img.shields.io/badge/Extensible%20Storage-restore%20records-E07B00?style=flat-square)
 
 Checks the slope of selected floors against a range in percent and paints each top face green (inside the range) or red (outside it). Reset puts the faces back the way they were.
 
-*Individual project. KAITECH Revit API course assignment. Shown in Revit 2024.*
+*Individual project. KAITECH Revit API course assignment. Built for Revit 2018–2027, tested in 2024–2027.*
 
 ![Same 3 floors, a wider range each run: the top faces turn from red to green](evidence/screenshots/slope-demo.gif)
 
