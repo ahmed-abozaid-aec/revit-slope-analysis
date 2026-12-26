@@ -25,14 +25,14 @@ Sloped floors, such as ramps and drained slabs, must stay inside a required slop
 - The user picks floors in the model and enters a start and an end slope in percent.
 - The add-in reads the top faces of the selected floors as Revit reports them and calculates each face's slope.
 - A face is in range when start ≤ slope ≤ end (the limits count as inside). In-range faces are painted green and out-of-range faces red.
-- A summary shows the faces analysed, in range, out of range, skipped and failed.
+- A summary shows the faces analyzed, in range, out of range, skipped and failed.
 - Reset removes the add-in's paint and puts back what each face had before: a material or no paint.
 
 ![The Slope Analysis window: Select Floors, the slope range, the legend, Analysis and Reset](evidence/screenshots/slope-window.png)
 
 ## Result
 
-The demo uses **3 shape-edited floors with 23 top faces**. The same floors are analysed **7 times**, starting from 0 % each time and with a wider end each run:
+The demo uses **3 shape-edited floors with 23 top faces**. The same floors are analyzed **7 times**, starting from 0 % each time and with a wider end each run:
 
 | Run | Range | In range (green) | Out of range (red) |
 |---|---|---|---|
@@ -44,7 +44,7 @@ The demo uses **3 shape-edited floors with 23 top faces**. The same floors are a
 | 6 | 0 % to 30 % | 12 | 11 |
 | 7 | 0 % to 125 % | 23 | 0 |
 
-Every run: 3 floors processed, 23 faces analysed, 0 skipped, 0 failed.
+Every run: 3 floors processed, 23 faces analyzed, 0 skipped, 0 failed.
 
 ![Runs 1, 4 and 7: all red, 9 green and 14 red, all green](evidence/screenshots/slope-runs.png)
 
@@ -56,7 +56,7 @@ Before the first run the floors have no paint. After run 6 (0 % to 30 %), 12 fac
 
 The summary after run 4:
 
-![Summary: 3 floors, 23 faces analysed, 9 in range, 14 out of range, 0 skipped, 0 failed, range 0% to 20%](evidence/screenshots/slope-summary.png)
+![Summary: 3 floors, 23 faces analyzed, 9 in range, 14 out of range, 0 skipped, 0 failed, range 0% to 20%](evidence/screenshots/slope-summary.png)
 
 **Reset** at the end: 3 floors processed, **23 of 23 faces restored to original**, 0 skipped, 0 failed.
 
@@ -86,7 +86,7 @@ Safety rules in the code:
 - **The true original:** running Analysis again keeps the first "before" record, so Reset still goes back to the original.
 - **Manual paint is kept:** Reset leaves alone a face that was repainted by hand after Analysis, and paint that is not the add-in's.
 - **Records live in the model:** the "before" records are stored with Extensible Storage on each floor, so they survive save and reopen.
-- **Curved faces are listed, not guessed:** non-planar top faces are not analysed. They are counted and named in a warning that the result is incomplete.
+- **Curved faces are listed, not guessed:** non-planar top faces are not analyzed. They are counted and named in a warning that the result is incomplete.
 
 ## How it works
 
@@ -108,10 +108,18 @@ Safety rules in the code:
 
 `PickObjects` with an `ISelectionFilter`, `HostObjectUtils.GetTopFaces`, `PlanarFace` normals, `Document.Paint` and `Document.RemovePaint`, `Material` creation, Extensible Storage (`Schema`, `Entity`), `Reference.ConvertToStableRepresentation`, `Transaction` and `SubTransaction`, and an `IExternalApplication` ribbon panel.
 
+## How it is checked
+
+- **Seven recorded runs on one model:** 3 shape-edited floors with 23 top faces, with the range end raised from 5 % to 125 %. Every run analyzed all 23 faces with 0 skipped and 0 failed, and the in-range count only grew as the range widened: 0, 0, 1, 9, 10, 12, 23.
+- **Reset:** 23 of 23 faces restored to their original look, 0 failed.
+- **Input checks:** the message for a run with no floor selected is shown in the video; the other messages are read from the code.
+- **Revit versions:** the recorded runs are in Revit 2024. The runs in 2025, 2026 and 2027 are from September 2026. Older versions were built, not run.
+- There is no automated test project.
+
 ## Limits
 
-- Only the top faces Revit reports are analysed; side and bottom faces are not.
-- Non-planar top faces are not analysed (they are listed in a warning).
+- Only the top faces Revit reports are analyzed; side and bottom faces are not.
+- Non-planar top faces are not analyzed (they are listed in a warning).
 - Editing a floor's shape can change its face references, so Reset may not find faces painted before the edit.
 - The two result materials are created in their own transaction, so they can stay in the model if painting fails afterwards.
 - It is a visual check, not a design compliance certificate.
